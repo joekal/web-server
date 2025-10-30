@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Profil{% endblock %}
+
+{% block content %}
+<div class="profile">
+    <h2>Votre Profil</h2>
+    <div class="profile-info">
+        <div class="info-grid">
+            <div class="info-item">
+                <strong>Nom d'utilisateur:</strong>
+                <span>{{ user_info.username }}</span>
+            </div>
+            <div class="info-item">
+                <strong>Email:</strong>
+                <span>{{ user_info.email }}</span>
+            </div>
+            <div class="info-item">
+                <strong>Adresse IP actuelle:</strong>
+                <span>{{ user_info.ip_address }}</span>
+            </div>
+            <div class="info-item">
+                <strong>Dernière connexion:</strong>
+                <span>{{ user_info.last_login.strftime('%d/%m/%Y %H:%M') if user_info.last_login else 'Jamais' }}</span>
+            </div>
+            <div class="info-item">
+                <strong>Nombre de connexions:</strong>
+                <span>{{ user_info.login_count }}</span>
+            </div>
+            <div class="info-item">
+                <strong>Compte créé le:</strong>
+                <span>{{ user_info.created_at.strftime('%d/%m/%Y') }}</span>
+            </div>
+        </div>
+    </div>
+    <a href="{{ url_for('index') }}" class="btn btn-secondary">Retour à l'accueil</a>
+</div>
+{% endblock %}

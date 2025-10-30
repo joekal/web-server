@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h1>Bienvenue sur l'Application Flask</h1>
+    <p>Une application d'authentification complète avec Flask</p>
+</div>
+
+{% if user_info %}
+<div class="user-info">
+    <h2>Informations de l'utilisateur</h2>
+    <div class="info-grid">
+        <div class="info-item">
+            <strong>Nom d'utilisateur:</strong>
+            <span>{{ user_info.username }}</span>
+        </div>
+        <div class="info-item">
+            <strong>Email:</strong>
+            <span>{{ user_info.email }}</span>
+        </div>
+        <div class="info-item">
+            <strong>Adresse IP:</strong>
+            <span>{{ user_info.ip_address }}</span>
+        </div>
+        <div class="info-item">
+            <strong>Dernière connexion:</strong>
+            <span>{{ user_info.last_login.strftime('%d/%m/%Y %H:%M') if user_info.last_login else 'Jamais' }}</span>
+        </div>
+        <div class="info-item">
+            <strong>Nombre de connexions:</strong>
+            <span>{{ user_info.login_count }}</span>
+        </div>
+        <div class="info-item">
+            <strong>Compte créé le:</strong>
+            <span>{{ user_info.created_at.strftime('%d/%m/%Y') }}</span>
+        </div>
+    </div>
+</div>
+{% else %}
+<div class="auth-options">
+    <h2>Commencez dès maintenant</h2>
+    <div class="button-group">
+        <a href="{{ url_for('login') }}" class="btn btn-primary">Se connecter</a>
+        <a href="{{ url_for('register') }}" class="btn btn-secondary">S'inscrire</a>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
